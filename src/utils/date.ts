@@ -51,3 +51,30 @@ export const isFuture = (date: string | Date): boolean => {
 export const isPast = (date: string | Date): boolean => {
   return jMoment(date).isBefore(jMoment())
 }
+
+export const getCurrentJalaliDate = (): string => {
+  return jMoment().format('jYYYY/jMM/jDD')
+}
+
+export const getCurrentJalaliDateTime = (): string => {
+  return jMoment().format('jYYYY/jMM/jDD HH:mm')
+}
+
+export const jalaliToISO = (jalaliDate: string, time: string = '00:00'): string => {
+  const [year, month, day] = jalaliDate.split('/').map(part => part.padStart(2, '0'))
+  const paddedYear = year.padStart(4, '0')
+  const dateTime = `${paddedYear}/${month}/${day} ${time}`
+  return jMoment(dateTime, 'jYYYY/jMM/jDD HH:mm').toISOString()
+}
+
+export const ISOToJalali = (isoDate: string): string => {
+  return jMoment(isoDate).format('jYYYY/jMM/jDD')
+}
+
+export const ISOToJalaliDateTime = (isoDate: string): { date: string, time: string } => {
+  const moment = jMoment(isoDate)
+  return {
+    date: moment.format('jYYYY/jMM/jDD'),
+    time: moment.format('HH:mm')
+  }
+}

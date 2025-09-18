@@ -23,12 +23,12 @@
                 :rules="[required]"
               />
 
-              <q-input
+              <PersianDatePicker
                 v-model="form.booking_date"
                 label="تاریخ و ساعت رزرو"
-                type="datetime-local"
-                outlined
-                :rules="[required]"
+                :include-time="true"
+                :rules="[required, futureDateValidation]"
+                :min-date="getCurrentJalaliDate()"
               />
 
               <q-input
@@ -98,6 +98,8 @@ import { useBookingsStore } from '@/stores/bookings'
 import { required } from '@/utils/validation'
 import { Notify } from 'quasar'
 import type { BookingCreate } from '@/types'
+import PersianDatePicker from '@/components/PersianDatePicker.vue'
+import { getCurrentJalaliDate, isFuture } from '@/utils/date'
 
 const route = useRoute()
 const router = useRouter()
@@ -118,6 +120,12 @@ const selectedService = computed(() =>
 
 const formatPrice = (price: number): string => {
   return price.toLocaleString('fa-IR')
+}
+
+const futureDateValidation = (val: string) => {
+  if (!val) return 'تاریخ الزامی است'
+  if (!isFuture(val)) return 'تاریخ رزرو باید در آینده باشد'
+  return true
 }
 
 const submitBooking = async () => {

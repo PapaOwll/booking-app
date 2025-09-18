@@ -1,8 +1,8 @@
-/* Persian Font Support */
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap');
+/* Persian Font Support - Local VazirMatn FD fonts */
+/* Import local VazirMatn FD fonts from fonts.scss */
 
 body {
-  font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  font-family: 'Vazirmatn FD', 'Tahoma', 'Segoe UI', 'Roboto', sans-serif !important;
 }
 
 /* RTL Support for Quasar components */
@@ -11,7 +11,24 @@ body {
 }
 
 .q-btn {
-  font-family: 'Vazirmatn', sans-serif;
+  font-family: 'Vazirmatn FD', sans-serif !important;
+}
+
+/* Apply VazirMatn FD to all Quasar components */
+.q-dialog,
+.q-menu,
+.q-tooltip,
+.q-notification,
+.q-card,
+.q-input,
+.q-select,
+.q-field,
+.q-item,
+.q-list,
+.q-toolbar,
+.q-btn,
+* {
+  font-family: 'Vazirmatn FD', 'Tahoma', 'Segoe UI', 'Roboto', sans-serif !important;
 }
 
 
