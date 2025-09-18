@@ -1,0 +1,25 @@
+/* Persian Font Support */
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+body {
+  font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* RTL Support for Quasar components */
+.q-field--outlined .q-field__control {
+  text-align: right;
+}
+
+.q-btn {
+  font-family: 'Vazirmatn', sans-serif;
+}
+
+
+.q-toolbar__title {
+  text-align: right;
+}
+
+/* Persian number styling */
+.persian-numbers {
+  font-feature-settings: "ss01";
+}
