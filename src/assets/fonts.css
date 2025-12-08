@@ -1,34 +1,6 @@
-/* Persian Font Support - Local VazirMatn FD fonts */
-/* Import local VazirMatn FD fonts from fonts.scss */
-
-body {
-  font-family: 'Vazirmatn FD', 'Tahoma', 'Segoe UI', 'Roboto', sans-serif !important;
-}
-
 /* RTL Support for Quasar components */
 .q-field--outlined .q-field__control {
   text-align: right;
-}
-
-.q-btn {
-  font-family: 'Vazirmatn FD', sans-serif !important;
-}
-
-/* Apply VazirMatn FD to all Quasar components */
-.q-dialog,
-.q-menu,
-.q-tooltip,
-.q-notification,
-.q-card,
-.q-input,
-.q-select,
-.q-field,
-.q-item,
-.q-list,
-.q-toolbar,
-.q-btn,
-* {
-  font-family: 'Vazirmatn FD', 'Tahoma', 'Segoe UI', 'Roboto', sans-serif !important;
 }
 
 

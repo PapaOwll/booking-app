@@ -1,5 +1,4 @@
 @import './responsive.css';
-@import './fonts.scss';
 
 /* Global Font Setup - VazirMatn for all elements */
 * {
@@ -7,10 +6,8 @@
 }
 
 body,
-html,
-* {
+html {
   font-family: 'Vazirmatn FD', 'Tahoma', 'Segoe UI', 'Roboto', sans-serif;
-;
 }
 
 /* Global App Styles */
